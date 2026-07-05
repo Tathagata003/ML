@@ -1,0 +1,17 @@
+when i added batch normalisation my training accuracy was 97% and validation accuracy was 36% and when i removed batch normalisation training accuracy became 92% and validation accuracy became 82%.
+
+Batch normalization is a technique used to stabilize the training of deep neural networks. It normalizes the outputs of the intermediate layers by subtracting the mean and dividing by the standard deviation of each batch. This normalization helps in reducing the internal covariate shift, where the distribution of the inputs to each layer may change during training. By maintaining more stable distributions, batch normalization can speed up training and potentially improve generalization.
+
+However, there are scenarios where batch normalization can hinder generalization and lead to overfitting. Overfitting occurs when a model becomes too specialized to the training data and fails to generalize well to unseen data. In some cases, batch normalization can act as a form of regularization that prevents the model from overfitting, while in others, it may introduce unnecessary dependencies or constrain the model's capacity.
+
+In your case, it seems that batch normalization was overly constraining the model, limiting its ability to generalize to the validation data. By removing batch normalization, the model had more freedom to adjust its internal representations, resulting in improved validation accuracy. The slight decrease in training accuracy may indicate that the model is no longer perfectly fitting the training data, but the improvement in validation accuracy suggests that it is better at capturing the underlying patterns and generalizing to new data.
+
+It's worth noting that the effectiveness of batch normalization can vary depending on the specific dataset and model architecture. It is often a matter of experimentation to find the optimal configuration for a given task.
+
+------------------------------------------------------------------------------------------------------------------
+
+i am increasing the dense layer units in a CNN model from 64-> 128-> 256 and the training accuracy changed from 92% to 94% but my validation accuracy decreased from 82% to 73%. 
+
+if the increased capacity is not well balanced with the complexity of the dataset or the amount of available training data, overfitting can occur. Overfitting happens when the model becomes too specialized to the training data and fails to generalize well to unseen data, resulting in a drop in validation accuracy.
+
+In your case, increasing the number of units from 64 to 128 to 256 in the dense layers has likely increased the model's capacity beyond what is necessary for the dataset or the amount of available training data. This excess capacity can lead to overfitting, causing the validation accuracy to decrease.
